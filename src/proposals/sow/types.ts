@@ -1,5 +1,19 @@
 export type Money = { amount: number; currency?: "USD" };
 
+export type BudgetPeriod =
+  | "per week"
+  | "per month"
+  | "per sprint"
+  | "per milestone"
+  | "per phase"
+  | "total";
+
+export type BudgetedHours = {
+  min?: number;
+  max?: number;
+  period: BudgetPeriod;
+};
+
 export type Contact = {
   name: string;
   title?: string;
@@ -63,6 +77,7 @@ export type SOWData = {
     hourlyRate?: Money;
     rateLabel?: string;
     estimatedHours?: { min: number; max: number };
+    budgetedHours?: BudgetedHours;
     invoiceCadence?: string;
     paymentTerms?: string;
     passThroughCosts?: { item: string; estimate?: Money; notes?: string }[];

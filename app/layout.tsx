@@ -1,25 +1,55 @@
-import "@/public/styles/globals.css";
+import "./styles/tokens.css";
+import "./styles/globals.css";
 import { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Montserrat } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import {
+  homeTitle,
+  siteDescription,
+  siteName,
+  siteShortName,
+  siteUrl,
+} from "@/src/site";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-montserrat",
+});
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-plex-sans",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
 
 export const metadata: Metadata = {
   title: {
-    default: "Arcron Information Systems | Prototype to Production, Denver",
-    template: "%s | Arcron Information Systems",
+    default: homeTitle,
+    // Every inner page ends "| Arcron"; only the homepage spells the name out.
+    template: `%s | ${siteShortName}`,
   },
-  description:
-    "Denver-based studio that takes AI-built prototypes and vibe-coded MVPs to production. Full-service web, AI & software development.",
-  metadataBase: new URL("https://www.arcron.systems"),
+  description: siteDescription,
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/icon.ico",
   },
   openGraph: {
-    title: "Arcron Information Systems | Prototype to Production, Denver",
-    description:
-      "Denver-based studio that takes AI-built prototypes and vibe-coded MVPs to production. Full-service web, AI & software development.",
-    url: "https://www.arcron.systems",
-    siteName: "Arcron Information Systems",
+    siteName,
     type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -34,9 +64,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <Analytics />
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${plexSans.variable} ${plexMono.variable}`}
+    >
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

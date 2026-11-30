@@ -43,3 +43,10 @@ node_modules
 .next
 .DS_Store
 proposal-data
+app/proposals/sow
+
+# Internal strategy, brand docs and case study drafts stay local: this
+# repository is public. The one file the build needs is let back in.
+/docs/**
+!/docs/**/
+!/docs/rebrand/arcron-design-system/tokens.json

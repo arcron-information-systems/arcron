@@ -1,0 +1,38 @@
+---
+description: Arcron brand, design system and site positioning. Apply to all UI, copy, and page work on arcron.systems.
+globs: app/**,src/**,public/styles/**,tailwind.config.js
+alwaysApply: true
+---
+
+# Arcron site rules
+
+Source of truth:
+- Positioning, homepage outline, copy, SEO plan: `docs/rebrand/positioning.md`
+- Brand book (voice, color, type, layout, motion): `docs/rebrand/arcron-design-system/README.md`
+- Tokens: `docs/rebrand/arcron-design-system/tokens.json` and `tokens.css`
+- Component markup and rules: `docs/rebrand/arcron-design-system/components/<Name>/README.md` and `preview.html`
+- Component styles: `docs/rebrand/arcron-design-system/components/bundle.css`
+
+Read the relevant files before changing a page or component. Match the preview markup and the README rules; port them to React/Tailwind, don't invent new patterns.
+
+## Implementation
+- Next.js App Router. Pages are server components; `"use client"` only on interactive pieces (nav menu, contact form).
+- Map every token into `tailwind.config.js` `theme.extend` as CSS variables (`var(--surface)` etc.). Load `tokens.css` globally. Never hardcode hex values in components.
+- Fonts: Montserrat (headings), IBM Plex Sans (body), IBM Plex Mono (eyebrows, tags, metrics) via `next/font/google`.
+- Light theme by default with dark bands (hero, final CTA, footer); support `prefers-color-scheme: dark`.
+- Routes and metadata follow the SEO plan in `positioning.md`. Every page exports `metadata`. Add `app/sitemap.ts`, `app/robots.ts`, and JSON-LD on the homepage.
+- Keep the contact form submitting to the existing Formspree endpoint. Keep `app/proposals/sow` and `src/proposals/` working and untouched.
+- Remove: Portfolio, Stars, Lottie animations, Mixcase/outline headings, parallax, scroll-jacked Process, orbiting Services, emoji.
+
+## Voice
+- Arcron speaks as a firm: "we" and "Arcron", never "I". No founder section on the homepage; leadership lives on `/about`.
+- Promise what a growing team can keep: "senior-led", "a named engagement lead", "we reply within one business day".
+- Talk in tasks removed and hours saved. No hype words, no emoji, no exclamation marks. Numbers are real or absent.
+- Client logos only (with permission). Past employers appear only in the leadership bio.
+
+## Visual
+- No parallax, star fields, orbiting cards, or content hidden until scrolled into view. 150ms hover transitions only; respect reduced motion.
+- One exception: the homepage hero's pointer-reactive ridgeline and star field, with the star twinkle and slow zoom (`Hero`, `ParallaxScene`, `StarField`). Decorative only; no pointer tracking on touch devices, and fully static under reduced motion. The client logo marquee under the hero (`LogoMarquee`) also scrolls; it pauses on hover and becomes a static wrapped row under reduced motion. Don't add motion elsewhere.
+- 1px borders over shadows. Radius 10px cards, 6px buttons/fields, 3px tags.
+- `//` appears only in mono eyebrows, drawn in the accent color.
+- 2px solid focus ring on every interactive element.

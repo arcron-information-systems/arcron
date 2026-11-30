@@ -415,6 +415,7 @@ function PricingSection({ data }: { data: SOWData }) {
   }
 
   if (data.pricing.model === "time_and_materials") {
+    const { budgetedHours } = data.pricing;
     return (
       <div className="sow-card">
         <div className="sow-card-title-sm">
@@ -427,14 +428,27 @@ function PricingSection({ data }: { data: SOWData }) {
               {money(data.pricing.hourlyRate)} {data.pricing.rateLabel ?? ""}
             </div>
           </div>
-          <div className="sow-pill">
-            <div className="sow-pill-k">Estimated Hours</div>
-            <div className="sow-pill-v">
-              {data.pricing.estimatedHours
-                ? `${data.pricing.estimatedHours.min}-${data.pricing.estimatedHours.max} hrs`
-                : "TBD"}
+          {budgetedHours ? (
+            <div className="sow-pill">
+              <div className="sow-pill-k">
+                Budgeted Hours ({budgetedHours.period})
+              </div>
+              <div className="sow-pill-v">
+                {budgetedHours.min === budgetedHours.max
+                  ? `${budgetedHours.max} hrs`
+                  : `${budgetedHours.min}–${budgetedHours.max} hrs`}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="sow-pill">
+              <div className="sow-pill-k">Estimated Hours</div>
+              <div className="sow-pill-v">
+                {data.pricing.estimatedHours
+                  ? `${data.pricing.estimatedHours.min}–${data.pricing.estimatedHours.max} hrs`
+                  : "TBD"}
+              </div>
+            </div>
+          )}
         </div>
         {data.pricing.invoiceCadence ? (
           <div className="sow-muted mt-2">
